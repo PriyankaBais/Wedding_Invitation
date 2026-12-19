@@ -24,14 +24,19 @@
             margin: 0
         }
 
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
         body {
             background: var(--cream);
             color: var(--ink);
             font-family: 'Cormorant Garamond', 'Tiro Devanagari Hindi', Georgia, serif;
             font-size: 20px;
             text-align: center;
-            overflow-x: hidden;
-            min-height: 100vh
         }
 
         html.en .hi,
@@ -140,8 +145,8 @@
         }
 
         .ico.lotus {
-            width: 92px;
-            height: 92px;
+            width: 78px;
+            height: 78px;
             filter: drop-shadow(0 3px 8px rgba(184, 134, 43, .35))
         }
 
@@ -150,7 +155,7 @@
             align-items: center;
             justify-content: center;
             gap: 12px;
-            margin: 22px auto;
+            margin: 14px auto;
             color: var(--gold);
             font-size: 14px;
             letter-spacing: 6px
@@ -160,7 +165,7 @@
         .rule::after {
             content: "";
             height: 1px;
-            width: 80px;
+            width: 70px;
             background: linear-gradient(90deg, transparent, var(--gold2))
         }
 
@@ -173,7 +178,8 @@
             position: fixed;
             inset: 0;
             z-index: 20;
-            overflow: hidden
+            overflow: hidden;
+            cursor: pointer;
         }
 
         .door {
@@ -181,7 +187,7 @@
             top: 0;
             bottom: 0;
             width: 50.5%;
-            transition: transform 2s cubic-bezier(.7, 0, .2, 1);
+            transition: transform 1.6s cubic-bezier(.7, 0, .2, 1);
             background: radial-gradient(circle at 1px 1px, rgba(255, 225, 150, .3) 1.5px, transparent 2px) 0 0/22px 22px, linear-gradient(160deg, #98284a, #6e1a37 60%, #4a1024);
             border: 6px double var(--gold2)
         }
@@ -214,7 +220,7 @@
             gap: 14px;
             padding: 20px;
             color: #fff3d6;
-            transition: opacity .8s
+            transition: opacity .6s
         }
 
         #gate.go #gc {
@@ -281,68 +287,62 @@
             transform: scale(1.06)
         }
 
-        button:focus-visible,
-        a:focus-visible {
-            outline: 3px solid var(--rose);
-            outline-offset: 3px
-        }
-
-        #bar {
-            position: fixed;
-            top: calc(10px + env(safe-area-inset-top, 0px));
-            right: 10px;
-            z-index: 30;
-            display: none;
-            gap: 8px
-        }
-
-        #bar button {
-            padding: 8px 14px;
-            font-size: 16px;
-            background: #fff;
-            color: var(--maroon);
-            border: 1px solid var(--gold2)
-        }
-
-        /* ---------- content ---------- */
+        /* ---------- Clean Cinematic Horizontal Slide Deck ---------- */
         main {
-            max-width: 700px;
-            margin: 0 auto;
-            padding: 20px 18px 80px;
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
             opacity: 0;
-            transition: opacity 2s 1s
+            transition: opacity 1s .5s;
+            z-index: 10;
+            cursor: pointer;
         }
 
         main.show {
             opacity: 1
         }
 
-        section {
-            position: relative;
-            margin: 36px 0;
-            padding: 44px 24px;
-            background: rgba(255, 255, 255, .7);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(184, 134, 43, .6);
+        section.slide {
+            position: absolute;
+            width: min(720px, 92vw);
+            max-height: 92vh;
+            overflow: hidden;
+            padding: 32px 24px;
+            background: rgba(255, 255, 255, .8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(184, 134, 43, .65);
             outline: 1px solid rgba(184, 134, 43, .35);
             outline-offset: -9px;
-            box-shadow: 0 14px 44px rgba(110, 26, 55, .1);
+            box-shadow: 0 18px 50px rgba(110, 26, 55, .14);
             opacity: 0;
-            transform: translateY(30px);
-            transition: 1s
+            pointer-events: none;
+            transform: translateX(85px) scale(0.95);
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
         }
 
-        section.in {
+        section.slide.active {
             opacity: 1;
-            transform: none
+            pointer-events: auto;
+            transform: translateX(0) scale(1);
+            z-index: 2;
+        }
+
+        section.slide.prev {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(-85px) scale(0.95);
+            z-index: 1;
         }
 
         section::before,
         section::after {
             content: "";
             position: absolute;
-            width: 26px;
-            height: 26px;
+            width: 24px;
+            height: 24px;
             border: 2px solid var(--gold)
         }
 
@@ -358,13 +358,6 @@
             right: -1px;
             border-left: 0;
             border-top: 0
-        }
-
-        .hero {
-            min-height: 88vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center
         }
 
         .gold {
@@ -383,84 +376,84 @@
         }
 
         h1 {
-            font: 400 clamp(50px, 13vw, 90px)/1.15 'Great Vibes', 'Tiro Devanagari Hindi', cursive
+            font: 400 clamp(42px, 10vw, 72px)/1.12 'Great Vibes', 'Tiro Devanagari Hindi', cursive
         }
 
         html.hi h1 {
             font-family: 'Tiro Devanagari Hindi', serif;
-            font-size: clamp(36px, 9vw, 60px)
+            font-size: clamp(30px, 7.5vw, 50px)
         }
 
         h2 {
-            font-size: 27px;
+            font-size: 25px;
             font-weight: 700;
             letter-spacing: 1.5px;
             color: var(--maroon);
-            margin-bottom: 12px
+            margin-bottom: 8px
         }
 
         .venue-label {
-            font-size: 16px;
+            font-size: 14px;
             font-weight: 700;
             letter-spacing: 1.4px;
             text-transform: uppercase;
             color: var(--rose);
-            margin-bottom: 6px
+            margin-bottom: 4px
         }
 
         .small {
-            font-size: 16px;
+            font-size: 15px;
             letter-spacing: 1px;
             opacity: .85
         }
 
         .amp {
-            font: 60px 'Great Vibes', cursive;
+            font: 46px 'Great Vibes', cursive;
             color: var(--rose);
-            display: block
+            display: block;
+            line-height: 1
         }
 
         .sub-nick {
             display: block;
-            font-size: clamp(22px, 4.5vw, 30px);
+            font-size: clamp(18px, 3.8vw, 24px);
             font-family: 'Cormorant Garamond', 'Tiro Devanagari Hindi', serif;
             font-style: italic;
             font-weight: 500;
-            color: var(--rose);
-            margin-top: 2px
+            color: var(--rose)
         }
 
         .lead {
-            line-height: 1.75;
+            line-height: 1.6;
             font-style: italic;
             max-width: 34em;
-            margin: 22px auto 0
+            margin: 14px auto 0
         }
 
         .couple-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 24px;
-            margin-top: 22px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 14px;
             text-align: center
         }
 
         .family-card {
-            padding: 22px 16px;
+            padding: 18px 14px;
             border: 1px solid rgba(184, 134, 43, .35);
             border-radius: 14px;
             background: rgba(255, 248, 239, .75)
         }
 
         .family-card .name {
-            font-size: 32px;
+            font-size: 27px;
             font-weight: 700;
             line-height: 1.15
         }
 
         .family-card .clan {
-            margin-top: 10px;
-            font-size: 17px;
+            margin-top: 8px;
+            font-size: 15px;
             letter-spacing: 1px;
             text-transform: uppercase;
             color: var(--maroon);
@@ -468,24 +461,24 @@
         }
 
         .family-card .parents {
-            margin-top: 8px;
-            line-height: 1.6;
-            font-size: 18px
+            margin-top: 6px;
+            line-height: 1.5;
+            font-size: 16px
         }
 
         .ev {
             display: grid;
             gap: 0;
-            margin-top: 22px;
+            margin-top: 14px;
             text-align: left
         }
 
         .ev>div {
             display: grid;
-            grid-template-columns: 76px 1fr;
-            gap: 18px;
+            grid-template-columns: 68px 1fr;
+            gap: 14px;
             align-items: center;
-            padding: 20px 4px;
+            padding: 14px 4px;
             border-top: 1px solid rgba(184, 134, 43, .4)
         }
 
@@ -501,20 +494,20 @@
 
         .ev .dt strong {
             display: block;
-            font-size: 44px;
+            font-size: 36px;
             font-weight: 700
         }
 
         .ev .dt small {
-            font-size: 15px;
+            font-size: 13px;
             letter-spacing: 1px
         }
 
         .ev b {
             display: block;
             color: var(--rose);
-            font-size: 23px;
-            margin-bottom: 4px
+            font-size: 20px;
+            margin-bottom: 2px
         }
 
         .ev .main {
@@ -527,13 +520,13 @@
             display: flex;
             justify-content: center;
             gap: 10px;
-            margin-top: 28px;
+            margin-top: 18px;
             flex-wrap: wrap
         }
 
         #cd div {
-            min-width: 72px;
-            padding: 12px 6px;
+            min-width: 66px;
+            padding: 10px 6px;
             border-radius: 12px;
             background: linear-gradient(160deg, #98284a, #6e1a37);
             color: #ffe9a8
@@ -541,21 +534,21 @@
 
         #cd b {
             display: block;
-            font-size: 30px
+            font-size: 25px
         }
 
         #cd span {
-            font-size: 13px;
+            font-size: 12px;
             letter-spacing: 1px
         }
 
         a.map {
             display: inline-block;
             color: var(--maroon);
-            font-size: 17px;
+            font-size: 15px;
             font-weight: 700;
             text-decoration: none;
-            padding: 9px 22px;
+            padding: 7px 18px;
             border: 1px solid var(--gold);
             border-radius: 30px;
             transition: .25s
@@ -567,31 +560,21 @@
         }
 
         .closing-box {
-            margin-top: 28px;
-            padding-top: 8px
+            margin-top: 14px;
+            padding-top: 2px
         }
 
         .closing-note {
-            font-size: clamp(24px, 4.6vw, 32px);
+            font-size: clamp(20px, 3.8vw, 26px);
             font-style: italic;
-            line-height: 1.45
+            line-height: 1.35
         }
 
         .families-line {
-            margin-top: 16px;
-            line-height: 1.85;
-            font-size: 20px;
+            margin-top: 8px;
+            line-height: 1.5;
+            font-size: 18px;
             color: var(--maroon)
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            *,
-            *::before,
-            *::after {
-                animation: none !important;
-                transition-duration: .01s !important
-            }
         }
     </style>
 </head>
@@ -610,7 +593,7 @@
     <div id="bg"></div>
     <div id="mandala"></div>
     <div id="fx"></div>
-    <audio id="song" loop preload="auto"></audio>
+    <audio id="song" src="song.mp3" loop preload="auto"></audio>
 
     <div id="gate">
         <div class="door l"></div>
@@ -631,32 +614,26 @@
         </div>
     </div>
 
-    <div id="bar">
-        <button id="lang">हिंदी</button>
-        <button id="mus">♪ On</button>
-    </div>
-
     <main id="main">
-
-        <section class="hero">
+        <!-- Slide 1 -->
+        <section class="slide active">
             <p class="small">॥ श्री गणेशाय नमः ॥</p>
             <p class="small hi" style="margin-top:6px">विघ्न हरण मंगल करण, गौरी पुत्र गणेश।<br>प्रथम निमंत्रण आपको,
                 ब्रह्मा, विष्णु, महेश॥</p>
-            <svg class="ico lotus" style="margin-top:22px">
+            <svg class="ico lotus" style="margin-top:12px">
                 <use href="#lotus" />
             </svg>
-            <h2 style="margin-top:14px">
+            <h2 style="margin-top:8px">
                 <span class="en">Together With Their Families</span>
                 <span class="hi">परिवारों के स्नेह एवं आशीर्वाद सहित</span>
             </h2>
-            <h1 class="gold" style="margin-top:6px">
+            <h1 class="gold" style="margin-top:4px">
                 <span class="en">Shweta<span class="sub-nick">(Nishi)</span></span>
                 <span class="hi">श्वेता<span class="sub-nick">(निशी)</span></span>
                 <span class="amp">&amp;</span>
                 <span class="en">Nirpeksh<span class="sub-nick">(Akash)</span></span>
                 <span class="hi">निरपेक्ष<span class="sub-nick">(आकाश)</span></span>
             </h1>
-
             <p class="lead">
                 <span class="en">With the blessings of our elders and the warmth of our families, we joyfully invite you
                     to share in their wedding and reception.</span>
@@ -665,7 +642,8 @@
             </p>
         </section>
 
-        <section>
+        <!-- Slide 2 -->
+        <section class="slide">
             <h2><span class="en">Bais &amp; Tomar Families</span><span class="hi">बैस एवं तोमर परिवार</span></h2>
             <div class="rule">✦</div>
             <div class="couple-grid">
@@ -692,7 +670,8 @@
             </div>
         </section>
 
-        <section>
+        <!-- Slide 3 -->
+        <section class="slide">
             <h2><span class="en">Wedding &amp; Reception</span><span class="hi">विवाह एवं स्नेह मिलन</span></h2>
             <div class="ev">
                 <div>
@@ -701,9 +680,8 @@
                     <div class="main">
                         <b><span class="en">Wedding Ceremony &amp; Reception</span><span class="hi">विवाह संस्कार एवं
                                 रिसेप्शन</span></b>
-                        <span class="en">Monday <br>8:00 PM onwards <br>Goyal Residency, Lucknow Road, Hapur
-                            (U.P.)</span>
-                        <span class="hi">सोमवार <br> रात्रि 8:00 बजे से <br>गोयल रेसिडेंसी, लखनऊ रोड, हापुड़
+                        <span class="en">Monday · 8:00 PM onwards <br>Goyal Residency, Lucknow Road, Hapur (U.P.)</span>
+                        <span class="hi">सोमवार · रात्रि 8:00 बजे से <br>गोयल रेसिडेंसी, लखनऊ रोड, हापुड़
                             (उ.प्र.)</span>
                     </div>
                 </div>
@@ -713,81 +691,69 @@
                     <div>
                         <b><span class="en">Family Reception &amp; Dinner</span><span class="hi">स्नेह मिलन एवं
                                 स्वरुचिभोज</span></b>
-                        <span class="en">Sunday <br> 7:00 PM – 11:00 PM <br> Hotel Dev International, Khajri Road,
+                        <span class="en">Sunday · 7:00 PM – 11:00 PM <br> Hotel Dev International, Khajri Road,
                             Chhindwara</span>
-                        <span class="hi">रविवार <br> शाम 7:00 से 11:00 बजे तक <br> हॉटल देव इंटरनेशनल, खजरी रोड,
+                        <span class="hi">रविवार · शाम 7:00 से 11:00 बजे तक <br> हॉटल देव इंटरनेशनल, खजरी रोड,
                             छिन्दवाड़ा</span>
                     </div>
                 </div>
             </div>
-
             <div id="cd"></div>
-            <p class="small" style="margin-top:10px">
+            <p class="small" style="margin-top:8px">
                 <span class="en">counting down to the wedding evening</span>
                 <span class="hi">विवाह संध्या की प्रतीक्षा में</span>
             </p>
         </section>
 
-        <section>
+        <!-- Slide 4 -->
+        <section class="slide">
             <h2><span class="en">Venues</span><span class="hi">विवाह एवं रिसेप्शन स्थल</span></h2>
-
-            <p class="venue-label">
-                <span class="en">Wedding Ceremony &amp; Reception</span>
-                <span class="hi">विवाह संस्कार एवं रिसेप्शन</span>
-            </p>
-            <p style="line-height:1.7">
-                <b class="gold" style="font-size:30px"><span class="en">Goyal Residency</span><span class="hi">गोयल
+            <p class="venue-label"><span class="en">Wedding Ceremony &amp; Reception</span><span class="hi">विवाह
+                    संस्कार एवं रिसेप्शन</span></p>
+            <p style="line-height:1.45">
+                <b class="gold" style="font-size:24px"><span class="en">Goyal Residency</span><span class="hi">गोयल
                         रेसिडेंसी</span></b><br>
-                <span class="en">Lucknow Road, Hapur (U.P.) · 25 January 2027 · 8:00 PM onwards</span>
+                <span class="en">Lucknow Road, Hapur (U.P.) · 25 Jan 2027 · 8:00 PM onwards</span>
                 <span class="hi">लखनऊ रोड, हापुड़ (उ.प्र.) · 25 जनवरी 2027 · रात्रि 8:00 बजे से</span>
             </p>
-            <p style="margin-top:14px">
+            <p style="margin-top:8px">
                 <a class="map" target="_blank" rel="noopener"
                     href="https://www.google.com/maps/search/Goyal+Residency+Lucknow+Road+Hapur">📍 <span
-                        class="en">Open Wedding Venue Map</span><span class="hi">विवाह स्थल का नक्शा देखें</span></a>
+                        class="en">Wedding Venue Map</span><span class="hi">विवाह स्थल का नक्शा</span></a>
             </p>
-
             <div class="rule">✦</div>
-
-            <p class="venue-label">
-                <span class="en">Family Reception &amp; Dinner</span>
-                <span class="hi">स्नेह मिलन एवं स्वरुचिभोज</span>
-            </p>
-            <p style="line-height:1.7">
-                <b class="gold" style="font-size:28px"><span class="en">Hotel Dev International</span><span
+            <p class="venue-label"><span class="en">Family Reception &amp; Dinner</span><span class="hi">स्नेह मिलन एवं
+                    स्वरुचिभोज</span></p>
+            <p style="line-height:1.45">
+                <b class="gold" style="font-size:24px"><span class="en">Hotel Dev International</span><span
                         class="hi">हॉटल देव इंटरनेशनल</span></b><br>
-                <span class="en">Khajri Road, Chhindwara · 31 January 2027 · 7:00 PM – 11:00 PM</span>
-                <span class="hi">खजरी रोड, छिन्दवाड़ा · 31 जनवरी 2027 · शाम 7:00 से 11:00 बजे तक</span>
+                <span class="en">Khajri Road, Chhindwara · 31 Jan 2027 · 7:00 PM – 11:00 PM</span>
+                <span class="hi">खजरी रोड, छिन्दवाड़ा · 31 जनवरी 2027 · शाम 7:00 से 11:00 बजे</span>
             </p>
-            <p style="margin-top:14px">
+            <p style="margin-top:8px">
                 <a class="map" target="_blank" rel="noopener"
                     href="https://www.google.com/maps/search/Hotel+Dev+International+Khajri+Road+Chhindwara">📍 <span
-                        class="en">Open Reception Venue Map</span><span class="hi">रिसेप्शन स्थल का नक्शा
-                        देखें</span></a>
+                        class="en">Reception Venue Map</span><span class="hi">रिसेप्शन स्थल का नक्शा</span></a>
             </p>
-
             <div class="closing-box">
                 <div class="rule">✦</div>
-                <p class="closing-note gold">
-                    <span class="en">We await your gracious presence…</span>
-                    <span class="hi">हम आपकी प्रतीक्षा में…</span>
-                </p>
+                <p class="closing-note gold"><span class="en">We await your gracious presence…</span><span class="hi">हम
+                        आपकी प्रतीक्षा में…</span></p>
                 <p class="families-line">
-                    <span class="en">Warmly, <strong>Bais Family</strong> &amp; <strong>Tomar
-                            Family</strong> </span>
-                    <span class="hi">स्नेह सहित — <strong>बैस परिवार</strong> एवं <strong>तोमर
-                            परिवार</strong> </span>
+                    <span class="en">Warmly, <strong>Bais Family</strong> &amp; <strong>Tomar Family</strong></span>
+                    <span class="hi">स्नेह सहित — <strong>बैस परिवार</strong> एवं <strong>तोमर परिवार</strong></span>
                 </p>
             </div>
         </section>
     </main>
 
     <script>
-        const MUSIC_FILE = 'song.mp3';
-        const START_AT = 0;
-        const VOLUME = 0.7;
+        const VOLUME = 0.85;
+        const AUTO_SLIDE_MS = 6500;
 
         const $ = s => document.querySelector(s), R = Math.random, fx = $('#fx'), H = document.documentElement, song = $('#song');
+        song.volume = VOLUME;
+
         const colors = ['#ffb74d', '#ff8a65', '#f48fb1', '#ffd54f', '#ec407a'];
         function petal(once) {
             const p = document.createElement('i'); p.className = 'petal';
@@ -795,13 +761,13 @@
             fx.append(p); if (once) setTimeout(() => p.remove(), 16000)
         }
         for (let i = 0; i < 20; i++) petal();
-        for (let i = 0; i < 18; i++) { const s = document.createElement('i'); s.className = 'spark'; s.style.cssText = `left:${R() * 100}%;top:${R() * 100}%;animation-delay:${R() * 3}s;animation-duration:${2 + R() * 3}s`; fx.append(s) }
+        for (let i = 0; i < 18; i++) {
+            const s = document.createElement('i'); s.className = 'spark';
+            s.style.cssText = `left:${R() * 100}%;top:${R() * 100}%;animation-delay:${R() * 3}s;animation-duration:${2 + R() * 3}s`;
+            fx.append(s)
+        }
 
-        function setLang(l) { H.className = l; $('#lang').textContent = l == 'en' ? 'हिंदी' : 'English'; tick() }
-        $('#lang').onclick = () => setLang(H.classList.contains('en') ? 'hi' : 'en');
-
-        const io = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('in')), { threshold: .1 });
-        document.querySelectorAll('section').forEach(s => io.observe(s));
+        function setLang(l) { H.className = l; tick() }
 
         function tick() {
             let d = new Date('2027-01-25T20:00:00+05:30') - Date.now(); if (d < 0) d = 0;
@@ -812,63 +778,56 @@
         tick(); setInterval(tick, 1000);
 
         let playing = false;
-        if (MUSIC_FILE) { song.src = MUSIC_FILE; song.volume = 0 }
-
-        function fadeTo(v, ms, done) {
-            const a = song.volume, t0 = performance.now();
-            (function s(n) {
-                const k = Math.min(1, (n - t0) / ms); song.volume = a + (v - a) * k;
-                k < 1 ? requestAnimationFrame(s) : done && done()
-            })(t0)
+        function startMusicInstant() {
+            if (playing) return;
+            song.volume = VOLUME;
+            song.play().then(() => { playing = true; }).catch(() => { playing = false; });
         }
 
-        function seekToStart() {
-            const targetTime = Math.max(0, Number(START_AT) || 0);
-            try { song.currentTime = targetTime } catch (_) { }
+        ['pointerdown', 'touchstart', 'click'].forEach(evt => {
+            document.addEventListener(evt, startMusicInstant, { once: true });
+        });
+
+        const slides = [...document.querySelectorAll('section.slide')];
+        let cur = 0, autoTimer = null, started = false;
+
+        function goSlide(idx) {
+            cur = (idx + slides.length) % slides.length;
+            slides.forEach((s, i) => {
+                s.classList.remove('active', 'prev');
+                if (i === cur) s.classList.add('active');
+                else if (i < cur) s.classList.add('prev');
+            });
         }
 
-        function startMusic() {
-            if (!MUSIC_FILE) return;
-            if (!song.src) song.src = MUSIC_FILE;
-            song.volume = 0;
-            const playNow = () => {
-                seekToStart();
-                song.play().then(() => {
-                    playing = true;
-                    $('#mus').textContent = '♪ On';
-                    fadeTo(VOLUME, 1500);
-                }).catch(() => {
-                    playing = false;
-                    $('#mus').textContent = '♪ Off';
-                });
-            };
-            if (song.readyState >= 1) {
-                playNow();
-            } else {
-                song.addEventListener('loadedmetadata', playNow, { once: true });
-                song.load();
-            }
+        function startAuto() {
+            if (autoTimer) clearInterval(autoTimer);
+            autoTimer = setInterval(() => goSlide(cur + 1), AUTO_SLIDE_MS);
         }
 
-        function stopMusic() {
-            playing = false;
-            fadeTo(0, 500, () => song.pause());
-        }
+        $('#main').addEventListener('click', e => {
+            if (!started || e.target.closest('a, button')) return;
+            goSlide(cur + 1);
+            startAuto();
+        });
 
-        $('#mus').onclick = () => {
-            if (playing) {
-                stopMusic();
-                $('#mus').textContent = '♪ Off';
-            } else {
-                startMusic();
-            }
-        };
+        document.addEventListener('keydown', e => {
+            if (!started) return;
+            if (e.key === 'ArrowRight' || e.key === ' ') { goSlide(cur + 1); startAuto(); }
+            if (e.key === 'ArrowLeft') { goSlide(cur - 1); startAuto(); }
+        });
 
         document.querySelectorAll('#gc button').forEach(b => b.onclick = () => {
-            setLang(b.dataset.l); startMusic();
-            $('#gate').classList.add('go'); $('#main').classList.add('show'); $('#bar').style.display = 'flex';
+            setLang(b.dataset.l);
+            startMusicInstant();
+            $('#gate').classList.add('go');
+            $('#main').classList.add('show');
             for (let i = 0; i < 40; i++) setTimeout(() => petal(true), i * 70);
-            setTimeout(() => $('#gate').remove(), 2200)
+            setTimeout(() => {
+                $('#gate').remove();
+                started = true;
+                startAuto();
+            }, 1800);
         });
     </script>
 
