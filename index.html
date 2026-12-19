@@ -127,7 +127,7 @@
             }
         }
 
-        /* ---------- only illustration used: lotus + diya ---------- */
+        /* ---------- lotus ---------- */
         .ico {
             display: block;
             margin: 0 auto;
@@ -145,23 +145,6 @@
             filter: drop-shadow(0 3px 8px rgba(184, 134, 43, .35))
         }
 
-        .ico.diya {
-            width: 44px;
-            height: 44px
-        }
-
-        .flame {
-            animation: flick 1.2s ease-in-out infinite alternate;
-            transform-origin: 50% 100%
-        }
-
-        @keyframes flick {
-            to {
-                transform: scale(1.1, .93)
-            }
-        }
-
-        /* simple gold line divider (no pictures) */
         .rule {
             display: flex;
             align-items: center;
@@ -354,7 +337,6 @@
             transform: none
         }
 
-        /* gold corner brackets */
         section::before,
         section::after {
             content: "";
@@ -417,6 +399,15 @@
             margin-bottom: 12px
         }
 
+        .venue-label {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 6px
+        }
+
         .small {
             font-size: 16px;
             letter-spacing: 1px;
@@ -429,14 +420,59 @@
             display: block
         }
 
+        .sub-nick {
+            display: block;
+            font-size: clamp(22px, 4.5vw, 30px);
+            font-family: 'Cormorant Garamond', 'Tiro Devanagari Hindi', serif;
+            font-style: italic;
+            font-weight: 500;
+            color: var(--rose);
+            margin-top: 2px
+        }
+
         .lead {
-            line-height: 1.7;
+            line-height: 1.75;
             font-style: italic;
             max-width: 34em;
             margin: 22px auto 0
         }
 
-        /* events: date as the visual, no icons */
+        .couple-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-top: 22px;
+            text-align: center
+        }
+
+        .family-card {
+            padding: 22px 16px;
+            border: 1px solid rgba(184, 134, 43, .35);
+            border-radius: 14px;
+            background: rgba(255, 248, 239, .75)
+        }
+
+        .family-card .name {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.15
+        }
+
+        .family-card .clan {
+            margin-top: 10px;
+            font-size: 17px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--maroon);
+            font-weight: 700
+        }
+
+        .family-card .parents {
+            margin-top: 8px;
+            line-height: 1.6;
+            font-size: 18px
+        }
+
         .ev {
             display: grid;
             gap: 0;
@@ -449,7 +485,7 @@
             grid-template-columns: 76px 1fr;
             gap: 18px;
             align-items: center;
-            padding: 18px 4px;
+            padding: 20px 4px;
             border-top: 1px solid rgba(184, 134, 43, .4)
         }
 
@@ -478,7 +514,7 @@
             display: block;
             color: var(--rose);
             font-size: 23px;
-            margin-bottom: 2px
+            margin-bottom: 4px
         }
 
         .ev .main {
@@ -491,12 +527,13 @@
             display: flex;
             justify-content: center;
             gap: 10px;
-            margin-top: 26px
+            margin-top: 28px;
+            flex-wrap: wrap
         }
 
         #cd div {
-            min-width: 66px;
-            padding: 10px 4px;
+            min-width: 72px;
+            padding: 12px 6px;
             border-radius: 12px;
             background: linear-gradient(160deg, #98284a, #6e1a37);
             color: #ffe9a8
@@ -518,7 +555,7 @@
             font-size: 17px;
             font-weight: 700;
             text-decoration: none;
-            padding: 8px 20px;
+            padding: 9px 22px;
             border: 1px solid var(--gold);
             border-radius: 30px;
             transition: .25s
@@ -527,6 +564,24 @@
         a.map:hover {
             background: var(--maroon);
             color: #ffe9a8
+        }
+
+        .closing-box {
+            margin-top: 28px;
+            padding-top: 8px
+        }
+
+        .closing-note {
+            font-size: clamp(24px, 4.6vw, 32px);
+            font-style: italic;
+            line-height: 1.45
+        }
+
+        .families-line {
+            margin-top: 16px;
+            line-height: 1.85;
+            font-size: 20px;
+            color: var(--maroon)
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -550,11 +605,6 @@
             <path d="M32 52c14-1 24-11 22-25-11 1-20 9-22 25z" fill="currentColor" fill-opacity=".12" />
             <path d="M10 56h44" />
         </symbol>
-        <symbol id="diya" viewBox="0 0 64 64">
-            <path d="M10 38c3 14 41 14 44 0z" fill="currentColor" fill-opacity=".2" />
-            <path class="flame" d="M32 10c6 8 8 14 0 21-8-7-6-13 0-21z" fill="currentColor" fill-opacity=".45" />
-            <path d="M26 52h12" />
-        </symbol>
     </svg>
 
     <div id="bg"></div>
@@ -570,9 +620,10 @@
             <div class="arch"><b>S &amp; N</b></div>
             <div class="gname"><span class="en">Shweta &amp; Nirpeksh</span><span class="hi">श्वेता &amp;
                     निरपेक्ष</span></div>
-            <div style="letter-spacing:3px"><span class="en">INVITE YOU TO THEIR WEDDING</span><span class="hi">आपको
-                    विवाह में सादर आमंत्रित करते हैं</span></div>
-            <div style="font-size:15px;opacity:.9">22 – 31 • JANUARY 2027</div>
+            <div style="letter-spacing:3px">
+                <span class="en">CORDIALLY INVITE YOU TO THEIR WEDDING</span>
+                <span class="hi">आपको विवाह एवं स्नेह मिलन में सादर आमंत्रित करते हैं</span>
+            </div>
             <div class="btns">
                 <button data-l="en">Open in English ♪</button>
                 <button data-l="hi">हिंदी में खोलें ♪</button>
@@ -587,7 +638,6 @@
 
     <main id="main">
 
-        <!-- HERO: the only section with a big picture (lotus) -->
         <section class="hero">
             <p class="small">॥ श्री गणेशाय नमः ॥</p>
             <p class="small hi" style="margin-top:6px">विघ्न हरण मंगल करण, गौरी पुत्र गणेश।<br>प्रथम निमंत्रण आपको,
@@ -595,153 +645,147 @@
             <svg class="ico lotus" style="margin-top:22px">
                 <use href="#lotus" />
             </svg>
-            <h2 style="margin-top:14px"><span class="en">Auspicious Moments of Joy</span><span class="hi">शगुन के मधुर
-                    पल</span></h2>
-            <h1 class="gold" style="margin-top:6px"><span class="en">Shweta</span><span class="hi">श्वेता</span>
+            <h2 style="margin-top:14px">
+                <span class="en">Together With Their Families</span>
+                <span class="hi">परिवारों के स्नेह एवं आशीर्वाद सहित</span>
+            </h2>
+            <h1 class="gold" style="margin-top:6px">
+                <span class="en">Shweta<span class="sub-nick">(Nishi)</span></span>
+                <span class="hi">श्वेता<span class="sub-nick">(निशी)</span></span>
                 <span class="amp">&amp;</span>
-                <span class="en">Nirpeksh</span><span class="hi">निरपेक्ष</span>
+                <span class="en">Nirpeksh<span class="sub-nick">(Akash)</span></span>
+                <span class="hi">निरपेक्ष<span class="sub-nick">(आकाश)</span></span>
             </h1>
-            <p class="small" style="margin-top:10px">(<span class="en">Nishi</span><span class="hi">निशी</span>)
-                &nbsp;·&nbsp; (<span class="en">Akash</span><span class="hi">आकाश</span>)</p>
+
             <p class="lead">
-                <span class="en">With the boundless grace of Maa Vindhyavasini and the blessings of our ancestors, the
-                    auspicious shehnai is about to play in our courtyard with joy…</span>
-                <span class="hi">माँ विन्ध्यवासिनी की असीम कृपा तथा पूर्वजों के शुभाशीष से हमारे आँगन में हर्षोल्लास के
-                    साथ मांगलिक शहनाई बजने जा रही है…</span>
+                <span class="en">With the blessings of our elders and the warmth of our families, we joyfully invite you
+                    to share in their wedding and reception.</span>
+                <span class="hi">बड़ों के आशीर्वाद और परिवारों के स्नेह के साथ, हम इस पावन विवाह और स्नेह मिलन में आपकी
+                    गरिमामयी उपस्थिति की कामना करते हैं।</span>
             </p>
         </section>
 
         <section>
-            <h2><span class="en">The Families</span><span class="hi">आयुष्मती · आयुष्मान</span></h2>
+            <h2><span class="en">Bais &amp; Tomar Families</span><span class="hi">बैस एवं तोमर परिवार</span></h2>
             <div class="rule">✦</div>
-            <p style="line-height:1.7"><b class="gold" style="font-size:30px"><span class="en"> Shweta
-                        (Nishi)</span><span class="hi">चि.कां. श्वेता (निशी)</span></b><br>
-                <span class="en">Granddaughter of Late Leela Bai – Late Shri Bhagwan Singh Bais<br>Daughter of Smt.
-                    Kalpana – Shri Vinay Singh Bais<br>Resident of Chhindwara (M.P.)</span>
-                <span class="hi">सुपौत्री- स्व. लीला बाई - स्व. श्री भगवान सिंह बैस<br>सुपुत्री- श्रीमती कल्पना - श्री
-                    विनय सिंह बैस<br>निवासी- छिन्दवाड़ा (म.प्र.)</span>
-            </p>
-            <div class="rule">&amp;</div>
-            <p style="line-height:1.7"><b class="gold" style="font-size:30px"><span class="en"> Nirpeksh
-                        (Akash)</span><span class="hi">चि. निरपेक्ष (आकाश)</span></b><br>
-                <span class="en">Grandson of Smt. Omwati Devi – Late Shri Hukam Singh Tomar<br>Son of Smt. Anuradha –
-                    Shri Satish Singh Tomar<br>Resident of Delhi</span>
-                <span class="hi">सुपौत्र- ओमवती देवी - स्व. हुकम सिंह तोमर<br>सुपुत्र- श्रीमती अनुराधा - श्री सतीश सिंह
-                    तोमर<br>निवासी- दिल्ली</span>
-            </p>
-            <p class="lead">
-                <span class="en">Beginning a new, blessed chapter filled with happiness — we seek your blessings and
-                    affection. You are warmly invited with family.</span>
-                <span class="hi">खुशियों से भरे नए जीवन की पावन शुरुआत करने जा रहे हैं। आपके आशीर्वाद और स्नेह की कामना
-                    सहित आप सपरिवार सादर आमंत्रित हैं।</span>
-            </p>
+            <div class="couple-grid">
+                <div class="family-card">
+                    <div class="name gold"><span class="en">Shweta(Nishi)</span><span class="hi">चि.कां.
+                            श्वेता(निशी)</span></div>
+                    <div class="clan"><span class="en">Bais Family</span><span class="hi">बैस परिवार</span></div>
+                    <p class="parents">
+                        <span class="en">Daughter of Smt. Kalpana &amp; <br>Shri Vinay Singh Bais<br>Chhindwara
+                            (M.P)</span>
+                        <span class="hi">सुपुत्री: श्रीमती कल्पना एवं श्री विनय सिंह बैस<br>छिन्दवाड़ा (म.प्र)</span>
+                    </p>
+                </div>
+
+                <div class="family-card">
+                    <div class="name gold"><span class="en">Nirpeksh(Akash)</span><span class="hi">चि.
+                            निरपेक्ष(आकाश)</span></div>
+                    <div class="clan"><span class="en">Tomar Family</span><span class="hi">तोमर परिवार</span></div>
+                    <p class="parents">
+                        <span class="en">Son of Smt. Anuradha &amp; <br>Shri Satish Singh Tomar<br>Delhi</span>
+                        <span class="hi">सुपुत्र: श्रीमती अनुराधा एवं श्री सतीश सिंह तोमर<br>दिल्ली</span>
+                    </p>
+                </div>
+            </div>
         </section>
 
         <section>
-            <h2><span class="en">Celebrations</span><span class="hi">शुभ कार्यक्रम</span></h2>
+            <h2><span class="en">Wedding &amp; Reception</span><span class="hi">विवाह एवं स्नेह मिलन</span></h2>
             <div class="ev">
-                <div>
-                    <div class="dt"><strong>22</strong><small><span class="en">JAN</span><span
-                                class="hi">जनवरी</span></small></div>
-                    <div><b><span class="en">Magarmati</span><span class="hi">मागरमाटी</span></b>
-                        <span class="en">Friday · 5 PM · Delhi</span><span class="hi">शुक्रवार · शाम 5 बजे ·
-                            दिल्ली</span>
-                    </div>
-                </div>
-                <div>
-                    <div class="dt"><strong>23</strong><small><span class="en">JAN</span><span
-                                class="hi">जनवरी</span></small></div>
-                    <div><b><span class="en">Mehendi &amp; Sangeet</span><span class="hi">मेहंदी एवं संगीत</span></b>
-                        <span class="en">Saturday · Delhi</span><span class="hi">शनिवार · दिल्ली</span>
-                    </div>
-                </div>
-                <div>
-                    <div class="dt"><strong>24</strong><small><span class="en">JAN</span><span
-                                class="hi">जनवरी</span></small></div>
-                    <div><b><span class="en">Mandap Aachhadan</span><span class="hi">मंडपाच्छादन</span></b>
-                        <span class="en">Sunday · Delhi</span><span class="hi">रविवार · दिल्ली</span>
-                    </div>
-                </div>
                 <div>
                     <div class="dt"><strong>25</strong><small><span class="en">JAN</span><span
                                 class="hi">जनवरी</span></small></div>
-                    <div class="main"><b><span class="en">Baraat Aagman &amp; Pani Grahan Sanskar</span><span
-                                class="hi">बारात आगमन एवं पाणिग्रहण संस्कार</span></b>
-                        <span class="en">Monday</span><span class="hi">सोमवार</span>
+                    <div class="main">
+                        <b><span class="en">Wedding Ceremony &amp; Reception</span><span class="hi">विवाह संस्कार एवं
+                                रिसेप्शन</span></b>
+                        <span class="en">Monday <br>8:00 PM onwards <br>Goyal Residency, Lucknow Road, Hapur
+                            (U.P.)</span>
+                        <span class="hi">सोमवार <br> रात्रि 8:00 बजे से <br>गोयल रेसिडेंसी, लखनऊ रोड, हापुड़
+                            (उ.प्र.)</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="dt"><strong>31</strong><small><span class="en">JAN</span><span
+                                class="hi">जनवरी</span></small></div>
+                    <div>
+                        <b><span class="en">Family Reception &amp; Dinner</span><span class="hi">स्नेह मिलन एवं
+                                स्वरुचिभोज</span></b>
+                        <span class="en">Sunday <br> 7:00 PM – 11:00 PM <br> Hotel Dev International, Khajri Road,
+                            Chhindwara</span>
+                        <span class="hi">रविवार <br> शाम 7:00 से 11:00 बजे तक <br> हॉटल देव इंटरनेशनल, खजरी रोड,
+                            छिन्दवाड़ा</span>
                     </div>
                 </div>
             </div>
+
             <div id="cd"></div>
-            <p class="small" style="margin-top:10px"><span class="en">until the wedding night</span><span
-                    class="hi">विवाह की रात तक</span></p>
+            <p class="small" style="margin-top:10px">
+                <span class="en">counting down to the wedding evening</span>
+                <span class="hi">विवाह संध्या की प्रतीक्षा में</span>
+            </p>
         </section>
 
         <section>
-            <h2><span class="en">Wedding Venue</span><span class="hi">विवाह स्थल</span></h2>
-            <h1 class="gold" style="font-size:clamp(36px,8vw,54px)"><span class="en">Goyal Residency</span><span
-                    class="hi">गोयल रेसिडेंसी</span></h1>
-            <p style="margin-top:8px;line-height:1.7"><span class="en">Lucknow Road, Hapur (U.P.)<br>From 8 PM onwards,
-                    till your arrival</span>
-                <span class="hi">लखनऊ रोड, हापुड़ (ऊ.प्र.)<br>समय- रात्रि 8 बजे से आपके आगमन तक</span>
+            <h2><span class="en">Venues</span><span class="hi">विवाह एवं रिसेप्शन स्थल</span></h2>
+
+            <p class="venue-label">
+                <span class="en">Wedding Ceremony &amp; Reception</span>
+                <span class="hi">विवाह संस्कार एवं रिसेप्शन</span>
             </p>
-            <p style="margin-top:18px"><a class="map" target="_blank" rel="noopener"
+            <p style="line-height:1.7">
+                <b class="gold" style="font-size:30px"><span class="en">Goyal Residency</span><span class="hi">गोयल
+                        रेसिडेंसी</span></b><br>
+                <span class="en">Lucknow Road, Hapur (U.P.) · 25 January 2027 · 8:00 PM onwards</span>
+                <span class="hi">लखनऊ रोड, हापुड़ (उ.प्र.) · 25 जनवरी 2027 · रात्रि 8:00 बजे से</span>
+            </p>
+            <p style="margin-top:14px">
+                <a class="map" target="_blank" rel="noopener"
                     href="https://www.google.com/maps/search/Goyal+Residency+Lucknow+Road+Hapur">📍 <span
-                        class="en">View on map</span><span class="hi">नक्शा देखें</span></a></p>
-        </section>
-
-        <section>
-            <h2><span class="en">Reception </span><span class="hi">स्नेह मिलन एवं स्वरुचिभोज</span>
-            </h2>
-            <div class="rule">✦</div>
-            <p style="line-height:1.7"><span class="en">31 January 2027, Sunday<br>7 PM to 11 PM<br><b class="gold"
-                        style="font-size:26px">Hotel Dev International</b><br>Khajri Road,
-                    Chhindwara</span>
-                <span class="hi">31 जनवरी 2027, रविवार<br>शाम 7 बजे से 11 बजे तक<br><b class="gold"
-                        style="font-size:26px">हॉटल देव इंटरनेशनल</b><br>खजरी रोड, छिन्दवाड़ा</span>
+                        class="en">Open Wedding Venue Map</span><span class="hi">विवाह स्थल का नक्शा देखें</span></a>
             </p>
-            <p style="margin-top:18px"><a class="map" target="_blank" rel="noopener"
+
+            <div class="rule">✦</div>
+
+            <p class="venue-label">
+                <span class="en">Family Reception &amp; Dinner</span>
+                <span class="hi">स्नेह मिलन एवं स्वरुचिभोज</span>
+            </p>
+            <p style="line-height:1.7">
+                <b class="gold" style="font-size:28px"><span class="en">Hotel Dev International</span><span
+                        class="hi">हॉटल देव इंटरनेशनल</span></b><br>
+                <span class="en">Khajri Road, Chhindwara · 31 January 2027 · 7:00 PM – 11:00 PM</span>
+                <span class="hi">खजरी रोड, छिन्दवाड़ा · 31 जनवरी 2027 · शाम 7:00 से 11:00 बजे तक</span>
+            </p>
+            <p style="margin-top:14px">
+                <a class="map" target="_blank" rel="noopener"
                     href="https://www.google.com/maps/search/Hotel+Dev+International+Khajri+Road+Chhindwara">📍 <span
-                        class="en">View on map</span><span class="hi">नक्शा देखें</span></a></p>
-        </section>
-
-        <section>
-            <h2><span class="en">With Folded Hands</span><span class="hi">विनीत</span></h2>
-            <div class="rule">✦</div>
-            <p style="line-height:1.8"><span class="en">Smt. Maya – Shri Arvind Singh Bais<br>Late Smt. Preeti – Shri
-                    Ravindra Singh Bais<br>Smt. Kalpana – Shri Vinay Singh Bais<br>Smt. Hema – Shri Sudhir Singh
-                    Bais<br>&amp; the entire Bais Family</span>
-                <span class="hi">श्रीमती माया - श्री अरविंद सिंह बैस<br>स्व. श्रीमती प्रीति - श्री रविन्द्र सिंह
-                    बैस<br>श्रीमती कल्पना - श्री विनय सिंह बैस<br>श्रीमती हेमा - श्री सुधीर सिंह बैस<br>एवं समस्त बैस
-                    परिवार छिन्दवाड़ा</span>
+                        class="en">Open Reception Venue Map</span><span class="hi">रिसेप्शन स्थल का नक्शा
+                        देखें</span></a>
             </p>
 
-            <p class="small" style="margin-top:20px;line-height:1.8">
-                <span class="en">Warmly Welcoming You: Smt. Saroj – Shri Ravindra Singh Dixit<br>
-                    Smt. Sushma – Shri Dhanpal Singh Gaharwar<br>Looking Forward to Your Presence: Priya, Priyanka,
-                    Sangam, Shubham, Shubhnav, Shubhi,
-                    Prerna, Anushtha,
-                    Aarav</span>
-                <span class="hi">दर्शनाभिलाषी:<br>श्रीमती सरोज – श्री रविन्द्र सिंह दीक्षित<br>श्रीमती सुषमा – श्री
-                    धनपाल सिंह
-                    गहरवार<br>स्वागताकांक्षी: प्रिया, प्रियंका, संगम, शुभम, शुभनव, शुभी, प्रेरणा, अनुष्ठा, आरव</span>
-            </p>
-
-            <svg class="ico diya" style="margin-top:26px">
-                <use href="#diya" />
-            </svg>
-            <h2 class="gold" style="margin-top:8px;font-size:30px"><span class="en">Bais Family awaits your gracious
-                    presence...
-                </span><span class="hi">बैस परिवार आपकी प्रतीक्षा में…</span></h2>
+            <div class="closing-box">
+                <div class="rule">✦</div>
+                <p class="closing-note gold">
+                    <span class="en">We await your gracious presence…</span>
+                    <span class="hi">हम आपकी प्रतीक्षा में…</span>
+                </p>
+                <p class="families-line">
+                    <span class="en">Warmly, <strong>Bais Family</strong> &amp; <strong>Tomar
+                            Family</strong> </span>
+                    <span class="hi">स्नेह सहित — <strong>बैस परिवार</strong> एवं <strong>तोमर
+                            परिवार</strong> </span>
+                </p>
+            </div>
         </section>
     </main>
 
     <script>
-        /* ============ APNA GAANA ============
-           1) Apna gaana is file ke SAME folder mein rakhein
-           2) Neeche us file ka naam likhein (jaise 'song.mp3') */
         const MUSIC_FILE = 'song.mp3';
-        const START_AT = 0;      // 0 = bilkul pehle second (shuruat) se chalega
-        const VOLUME = 0.7;      // 0 se 1 ke beech
+        const START_AT = 0;
+        const VOLUME = 0.7;
 
         const $ = s => document.querySelector(s), R = Math.random, fx = $('#fx'), H = document.documentElement, song = $('#song');
         const colors = ['#ffb74d', '#ff8a65', '#f48fb1', '#ffd54f', '#ec407a'];
@@ -753,15 +797,12 @@
         for (let i = 0; i < 20; i++) petal();
         for (let i = 0; i < 18; i++) { const s = document.createElement('i'); s.className = 'spark'; s.style.cssText = `left:${R() * 100}%;top:${R() * 100}%;animation-delay:${R() * 3}s;animation-duration:${2 + R() * 3}s`; fx.append(s) }
 
-        /* language */
         function setLang(l) { H.className = l; $('#lang').textContent = l == 'en' ? 'हिंदी' : 'English'; tick() }
         $('#lang').onclick = () => setLang(H.classList.contains('en') ? 'hi' : 'en');
 
-        /* scroll reveal */
         const io = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('in')), { threshold: .1 });
         document.querySelectorAll('section').forEach(s => io.observe(s));
 
-        /* countdown: 25 Jan 2027, 8 PM IST */
         function tick() {
             let d = new Date('2027-01-25T20:00:00+05:30') - Date.now(); if (d < 0) d = 0;
             const hi = H.classList.contains('hi'), l = hi ? ['दिन', 'घंटे', 'मिनट', 'सेकंड'] : ['Days', 'Hours', 'Mins', 'Secs'],
@@ -770,7 +811,6 @@
         }
         tick(); setInterval(tick, 1000);
 
-        /* ---------- sirf apna gaana (0s se) ---------- */
         let playing = false;
         if (MUSIC_FILE) { song.src = MUSIC_FILE; song.volume = 0 }
 
@@ -824,7 +864,6 @@
             }
         };
 
-        /* open the doors */
         document.querySelectorAll('#gc button').forEach(b => b.onclick = () => {
             setLang(b.dataset.l); startMusic();
             $('#gate').classList.add('go'); $('#main').classList.add('show'); $('#bar').style.display = 'flex';
